@@ -149,7 +149,7 @@ python agentclinic.py --agent_dataset MedQA_Ext \
   --results_file run1.jsonl
 ```
 
-Links: original benchmark https://github.com/SamuelSchmidgall/AgentClinic · fork https://github.com/X-iZhang/AgentClinic/tree/7c1a31391ca37e14c54411db2c9056750d14d47b · adapter PR https://github.com/harbor-framework/adapters/pull/132 · dataset PR https://github.com/harbor-framework/harbor-datasets/pull/323 · parity artifacts https://huggingface.co/datasets/harborframework/parity-experiments/discussions/326 (files mirrored at https://huggingface.co/datasets/X-iZhang/agentclinic-parity-experiments/tree/f979ef7d2d669f97000de642c7de5b26263e0b99/adapters/agentclinic while the parity dataset is over the Hub's file limit, harbor-framework/adapters#129).
+Links: original benchmark https://github.com/SamuelSchmidgall/AgentClinic · fork https://github.com/X-iZhang/AgentClinic/tree/7c1a31391ca37e14c54411db2c9056750d14d47b · adapter PR https://github.com/harbor-index/adapters/pull/96 (first opened as https://github.com/harbor-framework/adapters/pull/132) · dataset PR https://github.com/harbor-framework/harbor-datasets/pull/323 · parity artifacts https://huggingface.co/datasets/harborframework/parity-experiments/discussions/326 (files mirrored at https://huggingface.co/datasets/X-iZhang/agentclinic-parity-experiments/tree/f979ef7d2d669f97000de642c7de5b26263e0b99/adapters/agentclinic while the parity dataset is over the Hub's file limit, harbor-framework/adapters#129).
 
 ### Standard agent
 
