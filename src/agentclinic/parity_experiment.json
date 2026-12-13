@@ -37,38 +37,5 @@
         ]
       }
     ]
-  },
-  {
-    "adapter_name": "agentclinic",
-    "agent": "openhands@1.6.0",
-    "model": "gpt-4o-mini-2024-07-18",
-    "date": "2026-11-29",
-    "adapted_benchmark_size": 215,
-    "parity_benchmark_size": 22,
-    "number_of_runs": 1,
-    "notes": "Single run on the 22 --split parity tasks with Harbor's standard openhands agent (openhands-ai 1.6.0, -m openai/gpt-4o-mini), which used the clinic through the MCP tools (295 ask_patient, 25 request_test and 22 submit_diagnosis calls). No original benchmark equivalent; included to show that a standard agent can use the tasks. codex was planned, but the OpenAI organization of the API key used cannot run Codex (codex_byok_restricted_by_api_credit_promo); terminus-2 was tried on one task, but it has no MCP client and never reached the clinic. A diagnosis was submitted in all 22 consultations (after 12 to 18 turns); 0 exceptions, no reruns; simulators on the adapter's default retry settings. Final tasks, the same task revision as the oracle and controls: judge and simulators requested gpt-4o-mini-2024-07-18, every recorded served model was that snapshot, all 22 judge replies ended with stop and all 22 states were sealed. Seven earlier single runs on previous task revisions scored 0.4091, 0.4545, 0.3182, 0.3636, 0.4091, 0.3182 and 0.3636 (9, 10, 7, 8, 9, 7 and 8 of 22).",
-    "original_parity_repo": "https://github.com/X-iZhang/AgentClinic/tree/7c1a31391ca37e14c54411db2c9056750d14d47b",
-    "adapter_pr": [
-      "https://github.com/harbor-index/adapters/pull/96",
-      "https://github.com/harbor-framework/adapters/pull/132"
-    ],
-    "dataset_pr": [
-      "https://github.com/harbor-framework/harbor-datasets/pull/323"
-    ],
-    "parity_pr": [
-      "https://huggingface.co/datasets/harborframework/parity-experiments/discussions/326"
-    ],
-    "metrics": [
-      {
-        "benchmark_name": "AgentClinic",
-        "metric": "accuracy",
-        "original": null,
-        "harbor": "0.4545",
-        "original_runs": [],
-        "harbor_runs": [
-          0.4545
-        ]
-      }
-    ]
   }
 ]

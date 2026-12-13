@@ -111,6 +111,8 @@ uv run agentclinic --source /path/to/agentclinic_medqa_extended.jsonl
 |-------|-------|--------|------|--------------|-----------------------|---------------------|
 | agentclinic-doctor@1.0.0 | gpt-4o-mini-2024-07-18 | accuracy | 3 | 22 (10.2%) | 0.1970 ± 0.0152 | 0.1970 ± 0.0401 |
 
+Both sides requested the alias `gpt-4o-mini` (hardcoded upstream); the Model column is the served snapshot recorded in those runs.
+
 Per-run accuracy: original 0.1818, 0.2273, 0.1818 (4, 5 and 4 correct of 22); Harbor 0.1364, 0.1818, 0.2727 (3, 4 and 6 correct of 22). The run-score ranges overlap (original 0.1818–0.2273, Harbor 0.1364–0.2727), so the two sides match.
 
 - **Subset**: the 22 cases of `--split parity`.
@@ -157,7 +159,7 @@ Links: original benchmark https://github.com/SamuelSchmidgall/AgentClinic · for
 |-------|-------|--------|------|--------------|----------|--------|
 | openhands@1.6.0 | gpt-4o-mini-2024-07-18 | accuracy | 1 | 22 (10.2%) | n/a | 0.4545 |
 
-Harbor's standard `openhands` agent (`openhands-ai==1.6.0`) ran once on the same 22 tasks with `gpt-4o-mini`, using the clinic through the MCP tools: 295 `ask_patient`, 25 `request_test` and 22 `submit_diagnosis` calls. It submitted a diagnosis in all 22 consultations (after 12 to 18 turns) and 10 were correct. There were 0 exceptions and no reruns, and the simulators used the adapter's default retry settings. The run used the final tasks: every recorded served model was `gpt-4o-mini-2024-07-18`, all 22 judge replies ended with `stop` and all 22 states were sealed. Seven earlier single runs on previous task revisions scored 0.4091, 0.4545, 0.3182, 0.3636, 0.4091, 0.3182 and 0.3636 (9, 10, 7, 8, 9, 7 and 8 of 22). The original benchmark has no equivalent agent, so this run only shows that a standard agent can use the tasks. `codex` was planned, but the OpenAI organization of the API key used cannot run Codex (`codex_byok_restricted_by_api_credit_promo`). `terminus-2` was tried on one task, but it has no MCP client and never reached the clinic.
+Harbor's standard `openhands` agent (`openhands-ai==1.6.0`) ran once on 2026-11-29 on the same 22 tasks with `gpt-4o-mini`, using the clinic through the MCP tools: 295 `ask_patient`, 25 `request_test` and 22 `submit_diagnosis` calls. It submitted a diagnosis in all 22 consultations (after 12 to 18 turns) and 10 were correct. There were 0 exceptions and no reruns, and the simulators used the adapter's default retry settings. The run used the final tasks: every recorded served model was `gpt-4o-mini-2024-07-18`, all 22 judge replies ended with `stop` and all 22 states were sealed. Seven earlier single runs on previous task revisions scored 0.4091, 0.4545, 0.3182, 0.3636, 0.4091, 0.3182 and 0.3636 (9, 10, 7, 8, 9, 7 and 8 of 22). The original benchmark has no equivalent agent, so this run only shows that a standard agent can use the tasks. `codex` was planned, but the OpenAI organization of the API key used cannot run Codex (`codex_byok_restricted_by_api_credit_promo`). `terminus-2` was tried on one task, but it has no MCP client and never reached the clinic.
 
 ```bash
 uv run --project src/agentclinic --extra harbor \
